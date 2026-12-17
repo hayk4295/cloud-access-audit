@@ -1,0 +1,15 @@
+{
+  "principals": ["reports-reader", "release-runner", "night-operator"],
+  "resources": ["demo-reports", "demo-releases", "demo-backups"],
+  "statements": [
+    {"id": "reports-read", "effect": "allow", "principal": "reports-reader", "resources": ["demo-reports"], "actions": ["read"]},
+    {"id": "old-report-import", "effect": "allow", "principal": "reports-reader", "resources": ["demo-reports"], "actions": ["write"]},
+    {"id": "release-deploy", "effect": "allow", "principal": "release-runner", "resources": ["demo-releases"], "actions": ["read", "write"]},
+    {"id": "night-read-all", "effect": "allow", "principal": "night-operator", "resources": ["*"], "actions": ["read"]},
+    {"id": "backup-lock", "effect": "deny", "principal": "night-operator", "resources": ["demo-backups"], "actions": ["read"]}
+  ],
+  "reviews": [
+    {"principal": "reports-reader", "approved": [{"resource": "demo-reports", "actions": ["read"]}]},
+    {"principal": "release-runner", "approved": [{"resource": "demo-releases", "actions": ["read", "write"]}]}
+  ]
+}
